@@ -1,0 +1,84 @@
+% Compile with: pdflatex DMT96C_nicht_lieferbar_CZ.tex
+% Multilingual (DE/EN/FR/CZ) one-page product notice, matching the original layout.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.6cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\pagestyle{empty}
+
+\definecolor{gercogray}{RGB}{109,109,109}
+\definecolor{gercolight}{RGB}{190,190,190}
+
+\begin{document}
+
+% ---- Header banner (letterhead reproduction) ----
+\noindent
+\colorbox{gercogray}{\parbox[c][2.1cm]{\textwidth}{\centering\color{white}
+{\normalsize\textbf{Gerco Technik GmbH Trocknen, F\"ordern und mehr \ldots}}\\[0.3em]
+{\LARGE\textbf{Produkt - Information}}}}
+\vspace{0.5cm}
+
+\begin{center}
+\textbf{\normalsize DMT 96 C nicht mehr lieferbar,}\\
+\textbf{\normalsize DMT 96 C no longer available, DMT 96 C n'est plus disponible,}\\
+\textbf{\normalsize DMT 96 C již není k dispozici}
+\end{center}
+
+\vspace{0.35cm}
+\begin{center}
+% Cropped photograph of the DMT 96 C keypad, extracted from the original
+% DMT96C_nicht_lieferbar.pdf (page rendered at 150dpi with pdftoppm).
+\includegraphics[trim=7.28cm 18.04cm 7.81cm 5.76cm, clip, width=0.26\textwidth]%
+{C:/Users/ondra/AppData/Local/Temp/claude/C--Users-ondra-OneDrive-Work-gerco/bcbcd2e9-d872-40b4-ad6e-81de90ab5302/scratchpad/notice/notice_page-1.png}
+\end{center}
+
+\vspace{0.15cm}
+\noindent\footnotesize\textit{Note / Poznámka: photograph of the DMT 96 C front-panel keypad -- upper 4-digit time display, 3-digit actual/setpoint displays, day-of-week LEDs (Montag--Sonntag), and the key block (\textbf{$\blacktriangle$}, Soll, Tag, Zeit / \textbf{$\blacktriangledown$}, P, Tune, Start/Stop), as reproduced from the original source PDF. / Fotografie klávesnice předního panelu regulátoru DMT 96 C -- horní 4místný displej času, 3místné displeje aktuální/žádané hodnoty, LED diody dnů v týdnu (Montag--Sonntag = pondělí--neděle) a blok tlačítek (\textbf{$\blacktriangle$}, Soll, Tag, Zeit / \textbf{$\blacktriangledown$}, P, Tune, Start/Stop), převzato z originálního zdrojového PDF.}\normalsize
+
+\vspace{0.4cm}
+
+% ---- German ----
+\noindent
+Der Prozessor-Regler DMT 96 C wurde in den Trockner von 1995 bis 2004 verbaut. Alle Trockner mit der Fabrik Nummer 50000-51999 enthalten den DMT 96 C Regler.\\
+Der Regler wird nicht mehr hergestellt und ist nicht mehr lieferbar. Eine Reparatur des Reglers ist sehr selten m\"oglich.\\
+Es muss im Einzelfall gepr\"uft werden, ob der DMT 96 C durch eine SPS getauscht werden kann. Daf\"ur m\"usste der Komplett Schaltschrank \"uberarbeitet werden.
+
+\vspace{0.7cm}
+
+% ---- English ----
+\noindent
+The DMT 96 C processor controller was installed in the dryer from 1995 to 2004. All dryers with factory number 50000-51999 contain the DMT 96 C controller.\\
+The controller is no longer manufactured and is no longer available. Repairing the controller is very rarely possible.\\
+It must be checked in each individual case whether the DMT 96 C can be replaced with a PLC. To do this, the entire control cabinet would have to be reworked.
+
+\vspace{0.7cm}
+
+% ---- French ----
+\noindent
+Le contr\^oleur du processeur DMT 96 C a \'et\'e install\'e dans le s\'echoir de 1995 \`a 2004. Tous les s\'echoirs portant le num\'ero d'usine 50000-51999 contiennent le contr\^oleur DMT 96 C.\\
+Le contr\^oleur n'est plus fabriqu\'e et n'est plus disponible. La r\'eparation du contr\^oleur est tr\`es rarement possible.\\
+Il faut v\'erifier au cas par cas si le DMT 96 C peut \^etre remplac\'e par un automate. Pour ce faire, il faudrait retravailler toute l'armoire de commande.
+
+\vspace{0.7cm}
+
+% ---- Czech (added) ----
+\noindent
+Procesorový regulátor DMT 96 C byl instalován v sušičkách vyráběných od roku 1995 do roku 2004. Všechny sušičky s výrobním číslem 50000-51999 obsahují regulátor DMT 96 C.\\
+Regulátor se již nevyrábí a není dostupný. Oprava regulátoru je možná jen velmi zřídka.\\
+Je nutné individuálně posoudit, zda lze DMT 96 C nahradit řídicím systémem PLC (SPS). Za tímto účelem by bylo nutné kompletně přepracovat celý rozváděč (rozvaděčovou skříň).
+
+\vfill
+
+% ---- Footer banner ----
+\noindent
+\colorbox{gercolight}{\parbox[c][1.8cm]{\textwidth}{\small
+\textbf{GERCO} Technik GmbH, Am Fleigendahl 5, 59320 Ennigerloh \quad Telefon +49(0)2524 928 55 90, Fax +49(0)2524 928 55 91\\
+info@gerco-technik.de \ , \ gerco-technik.de \quad technische \"Anderungen vorbehalten! \quad dmt96c\_nicht\_mehr\_lieferbar.docx \hfill 1/1}}
+
+\end{document}

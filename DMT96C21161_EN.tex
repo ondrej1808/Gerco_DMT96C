@@ -1,0 +1,1205 @@
+% Compile with: pdflatex DMT96C21161_EN.tex (run twice for TOC)
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{gensymb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{xspace}
+
+\definecolor{tocblue}{RGB}{0,0,139}
+\hypersetup{colorlinks=true, linkcolor=tocblue, urlcolor=blue, bookmarks=true, bookmarksopen=true, bookmarksnumbered=true, pdfstartview=FitH}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small DOLD GmbH MESS- UND REGELTECHNIK}
+\fancyhead[R]{\small Operating Instructions DMT 96 C}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[L]{\small Version: 211 \quad Stand: 19.03.99 \quad (source doc.\ 61-211b.doc)}
+\fancyfoot[R]{\small \thepage}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% --- Keypad button/key icon macros (reproduce the physical keycap look) ---
+\newcommand{\keybtn}[1]{\tikz[baseline=-0.5ex]{\node[draw,thick,rounded corners=1.3pt,inner sep=2.8pt,font=\bfseries\sffamily\footnotesize,align=center]{#1};}}
+\newcommand{\keybtndot}[1]{\tikz[baseline=-0.5ex]{\node[draw,thick,rounded corners=1.3pt,inner sep=2.8pt,font=\bfseries\sffamily\footnotesize,align=center] (kbx) {#1}; \fill (kbx.north east) circle (0.55pt);}}
+\newcommand{\keyUp}{\keybtn{$\blacktriangle$}\xspace}
+\newcommand{\keyDown}{\keybtn{$\blacktriangledown$}\xspace}
+\newcommand{\keySoll}{\keybtn{Soll}\xspace}
+\newcommand{\keyP}{\keybtn{P}\xspace}
+\newcommand{\keyTag}{\keybtn{Tag}\xspace}
+\newcommand{\keyTune}{\keybtn{Tune}\xspace}
+\newcommand{\keyZeit}{\keybtndot{Zeit}\xspace}
+\newcommand{\keyStartStop}{\tikz[baseline=-1.1ex]{\node[draw,thick,rounded corners=1.3pt,inner sep=2.8pt,font=\bfseries\sffamily\footnotesize,align=center] (kbx2) {Start\\Stop}; \fill ($(kbx2.north)+(0.13,-0.02)$) circle (0.55pt);}\xspace}
+
+\title{\textbf{DMT 96 C}\\[0.3em]\Large Two-Point Controller with Real-Time Programming\\[1em]\normalsize Operating Instructions (English Translation)}
+\author{OTTO DOLD GmbH MESS- UND REGELTECHNIK \\ Blumenstrasse 33, D-70736 Fellbach -- Postfach 4155, D-70718 Fellbach \\ Telephone 0711/95152-0 -- Fax 0711/95152-19 \\[0.5em] Program version: 21161}
+\date{}
+
+\begin{document}
+\maketitle
+
+\vspace{1em}
+\noindent\textbf{Document information:} Version: 211, Stand (revision date): 19.03.99, Number of pages (original German document): 29 (source file: 61-211b.doc). This is a faithful English translation of the original German manual for the DMT 96 C controller. Device display codes (e.g.\ ``CodE'', ``S.Pt'') and parameter symbols are kept verbatim as they appear on the physical device display; only their explanatory text has been translated.
+
+\noindent\textit{(Technical and functional changes reserved.)}
+
+\bigskip
+\noindent\textbf{Before commissioning the device, these operating instructions, in particular the installation notes, must be read and observed.}
+
+\clearpage
+\tableofcontents
+\newpage
+
+\section{Installation of the Controller}
+
+\subsection{General}
+
+The DMT 96 C controller is a microprocessor-controlled two-point controller with real-time programming.
+
+\subsection{Installation Notes}
+
+\textbf{\large Important: These installation notes for DOLD devices must be strictly observed:}
+
+\textbf{Failure to follow these notes can result in malfunction, destruction, or loss of data of the device!}
+
+\textbf{Read these notes completely before connecting the device.}
+
+\textbf{The connection may only be carried out by qualified personnel.}
+
+This device is not a safety device. Safety devices must be provided in accordance with the regulations applicable to the application.
+
+Before connecting and commissioning the device, it must be checked whether the mains voltage matches the rated voltage indicated on the nameplate. Mains voltage fluctuations are only permissible within the specified tolerances (Technical Data / Nameplate).
+
+The device described here is intended for panel mounting.
+
+The electrical connections are to be made in accordance with the connection plan and the regulations of the local power utility company (EVU) or the relevant VDE regulations.
+
+No further consumers may be connected to the mains terminals of the device.
+
+In the event of mains disturbances that lead to malfunction of the device, appropriate measures must be taken to avoid the disturbances, or the disturbances must be filtered out using an external mains filter. The device is internally fitted with a mains filter.
+
+Sensor lines must be laid shielded. The shield must be grounded at one end only. For thermocouple sensors, the compensating lead must be run all the way to the controller's connection terminals. The device and inductive loads, as well as sensor/signal lines and load lines (high-current lines), must be arranged so that mutual interference is excluded (routed physically separated, not run in parallel). Outgoing and return lines should be run next to each other and, where possible, twisted.
+
+Non-isolated sensors of a multi-channel controller must be placed at the same potential (max. potential difference: $\pm$3.5~V\textsubscript{eff}). Otherwise, isolated sensors must be used (Caution: insulation via ceramic (Al-oxide) can become conductive at $\geq$400\degree C).
+
+Downstream contactors must be fitted with RC snubber circuits according to the manufacturer's specifications. If internal protective circuitry is specified in the device's connection plan, this must be taken into account for the external circuitry. In the absence of external protective circuitry, brief high voltage spikes may occur, leading to faster contact wear and causing disturbances.
+
+\clearpage
+The factory presetting of all parameters must be checked during commissioning and adapted to the local conditions (installation)! Incorrectly set parameters can lead to serious functional faults!
+
+For devices with PID feedback and self-optimization function: Not all control loops can be mastered with the parameters determined by self-optimization; the control behaviour must therefore always be checked for stability, and the parameters corrected if necessary.
+
+The load circuits of the relays must be fused against excessive currents, in order to prevent welding of the relay contacts.
+
+The device must not be installed in a potentially explosive (Ex) area.
+
+Uses other than intended can lead to damage to the device and to connected systems!
+
+The service life of the mechanical relays is $10^6$ switching cycles at 500~VA load. The service life of the mechanical relays therefore depends strongly on the switching frequency.
+
+\begin{center}
+\begin{tabular}{|L{4.5cm}|L{9cm}|}
+\hline
+\textbf{Time per switching cycle} & \textbf{Time after which $10^6$ switching cycles are reached (8 hours/day operation at \underline{500 VA load})} \\
+\hline
+2 min & approx.\ 11.4 years \\
+\hline
+60 s & approx.\ 5.7 years \\
+\hline
+30 s & approx.\ 2.8 years \\
+\hline
+\multicolumn{2}{|l|}{This table does not apply to SSR relays (Solid State Relays).} \\
+\hline
+\end{tabular}
+\end{center}
+
+At lower loads, the service life increases compared with the table values.
+
+The device must be protected against moisture (in particular condensation) and heavy contamination. If this cannot be guaranteed, malfunctions must be expected.
+
+The connector plugs may only be pulled off the device lengthwise, backwards, in the direction of insertion. Under no circumstances may the connector plugs be plugged in or pulled off at an angle from the side!
+
+It must also be observed that the ambient temperature complies with the values given in the Technical Data. Ensure adequate air circulation.
+
+These operating instructions do not contain all notes on regulations, standards, etc.\ that apply when working with the device in connection with systems. These regulations, standards, etc.\ must be determined and observed by the purchaser.
+
+(VERS 002)
+
+\clearpage
+\subsection{Nameplate}
+
+\begin{center}
+\includegraphics[width=0.78\textwidth]{images/fig1_nameplate.png}
+\end{center}
+
+\textbf{Figure 1: Nameplate DMT 96 C} -- \textit{(diagram note: the nameplate shows, in a box headed ``DOLD -- Regler 70736 Fellbach'', the following fields, each with an arrow pointing to its meaning: controller type (``DMT 96 C''), terminal connection plan number (``ASP 675253''), operating voltage according to order (``Betriebsspannung: XXX V +/-10\%''), switching capacity (``Schaltleistung: 500 VA bei 230 VAC''), factory number according to order (``Fabriknummer: XXXXX''), inputs according to order (``Eingänge: XXXXX''), outputs (relay outputs) according to order (``Ausgänge: Relaisausgänge''), version number and program version (``Ausf.-Nr.: 850XXX  Progr.Vers. XXXXX'').)}
+
+For technical enquiries, the following information is important and must be quoted:
+\begin{itemize}[nosep]
+\item Controller type
+\item Factory number
+\item Version number
+\item Program version
+\end{itemize}
+
+\subsection{Connecting the Controller}
+
+\subsubsection{Auxiliary Power}
+
+Auxiliary power (operating voltage) according to nameplate,\\
+Standard: 230~V AC ($\pm$10\%), 48...62~Hz,\\
+other auxiliary voltages on request.\\
+Power consumption: $\leq$12~VA,\\
+no influence from voltage fluctuations within the defined range.
+
+\clearpage
+\subsubsection{Terminal Connection Plan}
+
+Connection plan number: ASP 675253
+
+\begin{center}
+\includegraphics[width=0.40\textwidth]{images/fig2_terminal_plan.png}
+\end{center}
+
+\textbf{Figure 2: Terminal connection plan DMT 96 C} -- \textit{(diagram note: the original shows a drawing of four 15-pole terminal strips labelled A, B, C and D, each with screw terminals numbered 1--15, plus the following assignment table.)}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|p{2.6cm}|c|p{3.3cm}|c|p{3.6cm}|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Terminal strip A}} & \multicolumn{2}{c|}{\textbf{Terminal strip B}} & \multicolumn{2}{c|}{\textbf{Terminal strips C / D}} \\
+\hline
+1 & Operating voltage $-$ & 1 & *COMMON & C1 & Fe-CuK 0/300\degree C Main heating 1 ($+$) \\
+2 & Operating voltage $-$ & 2 & *Heating 1 & C2 & Fe-CuK 0/300\degree C Main heating 1 ($-$) \\
+3 & & 3 & *Heating 2 & C3 & Main heating 1 \\
+4 & & 4 & *Heating 3 & C4 & Fe-CuK 0/300\degree C Main heating 2 ($+$) \\
+5 & SP1 Main heating 1 $-$ & 5 & *Blower & C5 & Fe-CuK 0/300\degree C Main heating 2 ($-$) \\
+6 & SP1 Main heating 1 $-$ & 6 & *Operating voltage level & C6 & Main heating 2 \\
+7 & SP2 Main heating 2 $-$ & 7 & *Operating voltage level & C7 & Fe-CuK 0/300\degree C Molsieb 1 ($+$) \\
+8 & SP2 Main heating 2 $-$ & 8 & SP5 Changeover $-$ & C8 & Fe-CuK 0/300\degree C Molsieb 1 ($-$) \\
+9 & & 9 & SP5 Changeover $-$ & C9 & Molsieb 1 \\
+10 & SP3 Blower $-$ & 10 & & C10 & Fe-CuK 0/300\degree C Molsieb 2 ($+$) \\
+11 & SP3 Blower $-$ & 11 & SP6 Heating Molsieb 1 $-$ & C11 & Fe-CuK 0/300\degree C Molsieb 2 ($-$) \\
+12 & & 12 & SP6 Heating Molsieb 1 $-$ & C12 & Molsieb 2 \\
+13 & SP4 Alarm $-$ & 13 & SP7 Heating Molsieb 2 $-$ & C13 & \\
+14 & SP4 Alarm $-$ & 14 & SP7 Heating Molsieb 2 $-$ & C14 & Standby mode \\
+15 & & 15 & & C15 & Standby mode \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+& \textbf{RS485} & \textbf{RS232} \\
+\hline
+A & TXD & \\
+B & RXD & \\
+GND & GND & \\
+\hline
+\end{tabular}
+\end{center}
+
+\textit{Note: this table is a textual reproduction of the terminal connection diagram. The original drawing shows the four terminal strips graphically with the labels: A = COMMON/Heating 1/Heating 2/Heating 3/Blower/Operating-voltage level (rail A: operating voltage, SP1 Main-heating 1, SP2 Main-heating 2, SP3 Blower, SP4 Alarm); B = COMMON, Heating 1/2/3, Blower, Operating-voltage level, SP5 Changeover, SP6 Heating Molsieb 1, SP7 Heating Molsieb 2, plus RS485 (A/TXD, B/RXD, GND) and RS232 (TXD, RXD, GND); C = Fe-CuK (Fe-CuNi) thermocouple inputs 0/300\degree C for Main-heating 1, Main-heating 2, Molsieb 1, Molsieb 2; D = Standby mode / GND.}
+
+Inputs on terminals 7/8 and 9/10 (terminal strip D) only in combination with add-on card B.
+
+All relay contacts are protected with 10~nF, 250~V~AC (radio interference suppression capacitor).
+
+\clearpage
+\subsection{Mechanical Data}
+
+\begin{tabular}{ll}
+Protection class: & VDE 0631 \\
+Insulation group: & C according to DIN VDE 0110 b \\
+Protection type: & according to DIN VDE 0470 (replaces DIN 40 050) \\
+ & EN 60 529 / IEC 529 \\
+Front panel: & IP 50 (optionally: IP 54 with proper mounting and suitable gasket) \\
+Enclosure: & IP 30 \\
+Connections: & IP 20 \\
+Enclosure: & Panel-mount housing for panel mounting according to DIN 43 700 \\
+ & with mounting element B according to DIN 43 835 (screw clamp M4) \\
+Material: & PPO, glass-fibre reinforced (Noryl GFN2SE1) \\
+ & self-extinguishing, non-dripping \\
+ & Flammability class UL 94 V1 \\
+Front frame dimensions: & 96 x 96 mm DIN 43 700 \\
+Panel cutout: & $92^{+0.8} \times 92^{+0.8}$ mm \\
+Mounting depth: & approx.\ 148 mm incl.\ screw plug connectors \\
+Connections: & Screw plug-in terminal strips \\
+ & Nominal cross-section 2.5 mm\textsuperscript{2} (fine-wire) \\
+Ambient conditions: & Working temperature range: 0...+50\degree C \\
+ & Storage temperature range: $-$30...+70\degree C \\
+ & Climatic application class: according to DIN 40 040, \\
+ & corresponding to 75\% rel.\ humidity without condensation. \\
+\end{tabular}
+
+\section{Inputs, Technical Data}
+
+\subsection{Analogue Inputs}
+
+\begin{tabular}{ll}
+Channel 1 (Main heating 1): & Thermocouple Fe-CuNi, DIN 43 710 \\
+ & Measuring range: 0...300\degree C \\[0.3em]
+Channel 2 (Main heating 2): & Thermocouple Fe-CuNi, DIN 43 710 \\
+ & Measuring range: 0...300\degree C \\
+\end{tabular}
+
+\textbf{Option:} only with add-on card B fitted / according to nameplate:
+
+\begin{tabular}{ll}
+Channel 3 (Heating Molsieb 1): & Thermocouple Fe-CuNi, DIN 43 710 \\
+ & Measuring range: 0...300\degree C \\[0.3em]
+Channel 4 (Heating Molsieb 2): & Thermocouple Fe-CuNi, DIN 43 710 \\
+ & Measuring range: 0...300\degree C \\
+\end{tabular}
+
+\subsection{Digital Inputs}
+
+Logic inputs: digital 0/5~V DC or potential-free contact.
+
+\begin{tabular}{ll}
+Logic input 1: & Terminals 12/15, terminal strip D \quad Option (free) \\
+Logic input 2: & Terminals 13/15, terminal strip D \quad Option (free) \\
+Logic input 3: & Terminals 14/15, terminal strip D \\
+ & Switch closed: Stand-by mode (see item 6.3.1) \\
+\end{tabular}
+
+\clearpage
+\subsection{Fault-Signal Inputs (Operating-Voltage Level)}
+
+\textbf{Option:} only with add-on card B fitted / according to nameplate:
+
+Operating-voltage level according to nameplate.
+
+Fault message ``Fault 1'':
+
+Fault-signal inputs 1 to 3 active: (heaters defective),\\
+LED ``Fault 1'' active,\\
+Setpoint display flashing: ``r\_1'', ``r\_6'', ``r\_7''.
+
+If the controller is configured as a regeneration controller, fault-signal input 1 (heating 1) has no function.
+
+Fault-signal input 1, terminals 1/2, terminal strip B:\\
+Input active: (main heating defective), relay 1 inactive, relay 4 active, status ``fan overrun'', setpoint display flashing: ``r\_1''.
+
+Fault-signal input 2, terminals 1/3, terminal strip B:\\
+Input active: (heating Molsieb 1 defective), relay 4 active, setpoint display flashing: ``r\_6''.
+
+Fault-signal input 3, terminals 1/4, terminal strip B:\\
+Input active: (heating Molsieb 2 defective), relay 4 active, setpoint display flashing: ``r\_7''.
+
+Fault message ``Fault 2'':\\
+Fault-signal input 4, terminals 1/5, terminal strip B (blower overcurrent):\\
+Input 4 active: LED ``Fault 2'' active, setpoint display flashing: ``Air'', relays 1, 2, 3, 5, 6, 7 inactive, relay 4 active.
+
+\subsection{Technical Data of the Analogue Inputs}
+
+\begin{tabular}{p{9.5cm}l}
+Calibration accuracy: & $\leq$0.15\% F.S. \\
+Linearity error: & $\leq$0.15\% F.S. \\
+Temperature drift behaviour (without cold-junction compensation): & $\leq$80 ppm/K \\
+Influence of line resistance: & $\leq$2 $\mu$V/$\Omega$ \\
+Cold-junction compensation: & present \\
+Sensor-break protection and reverse-polarity protection: & present \\
+Measuring cycle: & 1 s \\
+Resolution: & $\geq$14 bit \\
+RC and diode protection circuitry: & for every input \\
+Measuring-circuit monitoring: & display of the fault on the display \\
+Protective circuits: & hardware watchdog and power-fail \\
+Data backup: & EE-PROM, semiconductor memory \\
+\end{tabular}
+
+\clearpage
+\section{Outputs}
+
+Potential-free relay contacts, normally-open.
+
+Contact rating: $\leq$250~V~AC, $\leq$8~A resistive load, at 500~VA typ.\ $10^6$ switching cycles.
+
+\begin{description}[leftmargin=2.5cm,style=nextline]
+\item[K1] Heating contact heating 1 (main heating 1) with PID control characteristic. If the controller is configured as a regeneration controller, relay K1 remains closed throughout the entire on-time (no control function), and opens during the overrun (fan-run-on) time.
+\item[K2] Relay contact, limit-value contact (GW) or second main heating (channel 2), switching function configurable.
+\item[K3] Relay contact blower.
+\item[K4] Alarm contact fault messages, active on Fault message 1 or Fault message 2, or, when configured as regeneration controller, 2nd changeover contact (inverse to K5).
+\end{description}
+
+An alarm message can be acknowledged with any key.
+
+\textbf{Option:} only with add-on card B fitted / according to nameplate:
+
+\begin{description}[leftmargin=2.5cm,style=nextline]
+\item[K5] Relay contact changeover.
+\item[K6] Heating contact Molsieb 1 with PID control characteristic.
+\item[K7] Heating contact Molsieb 2 with PID control characteristic.
+\end{description}
+
+\subsection{Effects of a Sensor Fault}
+
+Effects of a sensor fault on channel 1, channel 2, channel 3 (option) or channel 4 (option): in the event of a sensor fault, the controller switches to overrun (fan-run-on) if heating 1 was previously active.
+
+\begin{itemize}[nosep]
+\item Outputs K1, K2, K3 inactive,
+\item Output K4 (fault messages) active.
+\item Option (only with add-on card B fitted): outputs K5, K6, K7, inactive.
+\end{itemize}
+
+\section{Display}
+
+\subsection{Upper 7-Segment Display, 4-Digit}
+
+Depending on the controller status, this displays:
+\begin{itemize}[nosep]
+\item Time of day
+\item ``CodE'' in input mode
+\item Parameter value in parameter input mode
+\end{itemize}
+
+\clearpage
+\subsection{Middle 7-Segment Display, 3-Digit}
+
+Displays:
+\begin{itemize}[nosep]
+\item Actual temperature values, depending on display mode
+\item Parameter designation in parameter input mode
+\end{itemize}
+
+\subsection{Lower 7-Segment Display, 3-Digit}
+
+\begin{itemize}[nosep]
+\item Temperature setpoint channel 1
+\item Channel number (channel 2, channel 3 or channel 4)
+\item Code number in input mode
+\end{itemize}
+
+\subsection{LEDs}
+
+\begin{tabular}{lll p{9cm}}
+LED 1 to LED 7 & green & & light up on the corresponding day of the week \\
+LED 8 & red & & ``Zeit'' (time) lights up when a switching time is programmed for the current day \\
+LED 9 & red & & ``Start/Stop'' lights up during process operation, flashes when switched to fan-overrun \\
+LED 10 & red & & lights up when relay contact main heating 1 is active, or, if the controller is configured as regeneration controller, when Molsieb 1 is active \\
+LED 11 & red & & lights up when relay contact Molsieb 1 or Molsieb 2 is active, depending on process status, or, for controller-type configuration 2, when main heating 2 is active \\
+LED 12 & red & & lights up when relay contact blower is active \\
+LED 13 & red & & lights up when relay contact changeover position 2 is active (relay contact K5 (option) active) \\
+LED 14 & red & & lights up on fault message ``Fault 1'' \\
+LED 15 & red & & lights up on fault message ``Fault 2'' \\
+\end{tabular}
+
+\section{Explanation of Symbols}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{|p{2.1cm}|p{4.0cm}|p{7.2cm}|}
+\hline
+\textbf{Display:} & & \textbf{Meaning:} \\
+\hline
+\endhead
+"CodE" & code & Entry into input mode \\
+"S.Pt" & setpoint & Setpoint main heating channel 1 \\
+"tu.c" & tune-channel & Tuning channel \\
+"tu.d" & tune-difference & Tuning difference \\
+"not" & no tune & Disable optimization \\
+\pagebreak[4]
+"Holi" "dAY" & holiday & Holiday entry \\
+"ch.2" & channel 2 & Actual value channel 2 \\
+"r.do" & range downward & Setpoint limit, lower \\
+"r.uP" & range upward & Setpoint limit, upper \\
+"Ln.1" & line offset channel 1 & Line offset channel 1 \\
+"chA" & reference-channel relay 7 & Reference channel relay 7 (GW) \\
+"rL.7" & configuration relay 7 & Configuration relay 7 (GW) \\
+"2.L-" & limit absolut make contact & Limit value 1 absolute, normally open \\
+"2.L-|" & limit absolut break contact & Limit value 1 absolute, normally closed \\
+"2.L\_" & limit following for downward temperature violation make contact & Limit value 1 tracking downward, normally open \\
+"2.L\_|" & limit following for downward temperature violation break contact & Limit value 1 tracking downward, normally closed \\
+"2.L=" & limit following for upward temperature violation make contact & Limit value 1 tracking upward, normally open \\
+"2.L=|" & limit following for upward temperature violation break contact & Limit value 1 tracking upward, normally closed \\
+"2.L\_\_" & limit band make contact & Limit comparator 1, normally open \\
+"2.L\_\_|" & limit band break contact & Limit comparator 1, normally closed \\
+"SP.3" & setpoint heating 3/4 & Setpoint heating 3/4 (Molsieb 1/2) \\
+"ti.1" & regeneration-time & Regeneration time Molsiebe \\
+"ti.2" & cooling-time & Cooling time Molsiebe \\
+"ti.3" & time running after & Fan overrun time \\
+"S.ti" & delaytime stop key & Delay time stop key, emergency-stop \\
+"ti.F" & time filter & Low-pass filter time \\
+"Cor" & time-correction & Correction time for clock \\
+"1.Pb" & proportional band channel 1 & Proportional band channel 1 \\
+"1.td" & time derivative channel 1 & Derivative time channel 1 \\
+"1.ti" & time integral channel 1 & Integral time channel 1 \\
+"1.IE" & maximum integral channel 1 & Integrator limit channel 1 \\
+"1.CY" & cycle time channel 1 & Cycle time channel 1 \\
+"bAU" & baudrate & Baud rate \\
+"Adr" & device address & Device address \\
+"PAr" & parity & Parity \\
+\hline
+\end{longtable}
+\end{center}
+
+\clearpage
+\section{Operation}
+
+\textbf{Activating control:}
+
+The control can be started with the \keyStartStop key.
+
+The red LED next to the key lights up.
+
+\textbf{Ending control:}
+
+The running process can be aborted with the \keyStartStop key.
+
+The controller then switches to the fan-overrun time set in the configuration level (parameter ``ti.3''). The red LED next to the key flashes. After this time has elapsed, the controller is in Stop mode. The red LED is inactive.
+
+``Emergency stop'': if the key is held down for as long as the value set in the configuration level (parameter ``S.ti''), the controller switches off completely.
+
+\textbf{Activating self-optimization\textsuperscript{1)}:}
+
+The \keyTune key starts self-optimization on the channel set via parameter ``t.ch''\textsuperscript{1)} -- see Self-Optimization and Parametrization of Optimization.
+
+\textbf{Setting parameters in the operator, time and configuration levels:}
+
+\keyUp: current value +1\qquad \keyDown: current value $-$1
+
+If the \keyUp or \keyDown key is held down for a longer time, the controller automatically switches to fast scroll.
+
+After confirming the last parameter, the controller returns to normal operating mode.
+
+If no key is pressed within 10 seconds, the controller automatically returns to normal operating mode.
+
+\textbf{Switching the displays:}
+
+The \keyDown key can be used to switch the display mode (not in input mode).
+
+\begin{center}
+\begin{tabular}{lll}
+Upper display: & "XX.XX" & Time of day \\
+Middle display: & "Ist" & Actual value channel 1 \\
+Lower display: & "Ist" & Actual value channel 2 \\
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{center}
+\begin{tabular}{lll}
+Upper display: & "XX.XX" & Time of day \\
+Middle display: & "Soll" & Setpoint channel 1 \\
+Lower display: & "Soll" & Setpoint channel 2 \\
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+Upper display: & "XX.XX" & Time of day \\
+Middle display: & "Ist" & Actual value channel 3 \\
+Lower display: & "ch.3" & Channel 3 \\
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+Upper display: & "XX.XX" & Time of day \\
+Middle display: & "Ist" & Actual value channel 4 \\
+Lower display: & "ch.4" & Channel 4 \\
+\end{tabular}
+\end{center}
+
+\subsection{Operator Level}
+
+\textbf{Setting the setpoints:}
+
+Press the \keySoll key.
+
+\begin{center}
+\begin{tabular}{|l|p{6cm}|l|l|}
+\hline
+\textbf{Display:} & \textbf{Parameter:} & \textbf{Range:} & \textbf{Factory setting:} \\
+\hline
+"S.Pt" & Setpoint main heating channel 1 & "r.do"..."r.uP" & 0.0\degree C \\
+\hline
+\multicolumn{4}{|l|}{\keySoll or \keyP: confirm the set value, return to operating mode} \\
+\hline
+"SP.2" & Setpoint main heating 2 (channel 2) & "r.do"..."r.uP" & 0.0\degree C \\
+\hline
+\end{tabular}
+\end{center}
+
+\keyP: confirm the set value, return to operating mode.
+
+The resolution of the setpoint setting is 1~K. The decimal place cannot be adjusted. When configured as regeneration controller, the setpoint for the main heating is \textbf{not} displayed.
+When configured without second main heating (parameter ``rL.2''), the setpoint for the second main heating is not displayed.
+
+\subsection{Parametrization of Optimization}
+
+To be able to parametrize the optimization, a code number must first be entered.
+
+Procedure: press \keyP for approx.\ 5 seconds, until the display shows ``Code'' (current code value) 100.
+
+Code entry: enter code \textbf{105} with the \keyUp or \keyDown keys, confirm with \keyP.
+
+\clearpage
+\begin{center}
+\begin{tabular}{|l|p{6.5cm}|l|l|}
+\hline
+\textbf{Display:} & \textbf{Parameter:} & \textbf{Range:} & \textbf{Factory setting:} \\
+\hline
+"tu.c" & Optimization channel 1 to channel 4 (channel selection only possible when parameter ``no.t'' = 0). 0: Optimize channel 1, Parameter set 1. 1: Optimize channel 2, Parameter set 1. 2: Optimize channel 3, Parameter set 2. 3: Optimize channel 4, Parameter set 2. & 0...3 & 0 \\
+\hline
+"tu.d" & Tuning difference, offset from setpoint & 0.0...30.0\degree C & 10.0\degree C \\
+\hline
+"not" & Enable \keyTune key (optimize key). 0: Optimization channel 1 to 4 possible. 1: no optimization channel 1 to 4 possible. & 0...1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+If a wrong code number is confirmed, the controller returns to operating mode.
+
+\subsection{Setting the Weekly Time Switch}
+
+General: the power reserve of the clock is a maximum of 36 hours. In the event of a mains power-off exceeding 36 hours, the clock must be reset. Holiday entries and switching-time entries are retained.
+
+\subsubsection{Entry of Holidays}
+
+To enter holidays, a code number must first be entered.
+
+Procedure: press \keyP for approx.\ 5 seconds, until the display shows ``Code'' (current code value) 100.
+
+Code entry: enter code \textbf{106} with the \keyUp or \keyDown keys, confirm with \keyP.
+
+\clearpage
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Display:} & \textbf{Parameter:} & \textbf{Range:} & \textbf{Factory setting:} \\
+\hline
+"Holi" "dAY" & Holiday & 0...1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+If a wrong code number is confirmed, the controller returns to operating mode.
+
+Entry can be made up to 5 days in advance, starting with the next day = ``tomorrow''. Entry for ``today'' and ``yesterday'' is excluded.
+
+The display shows: ``Holi'', ``dAY'', 000.
+
+\begin{center}
+\begin{tabular}{|l|p{5cm}|l|l|}
+\hline
+\textbf{Display:} & \textbf{Parameter:} & \textbf{Range:} & \textbf{Factory setting:} \\
+\hline
+"Holi" "dAY" & Holiday \newline 0: no holiday \newline 1: holiday & 0...1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+The \keyTag (day) key can be used to step to the next day.
+
+Programmed holidays are automatically deleted on the following day.
+
+When logic input 3 is active, the controller switches to stand-by mode.
+
+Effects: control off, programmed holidays retained, display ``off''.
+
+\subsubsection{Deleting All Programmed Holidays}
+
+Press \keyP for approx.\ 5 seconds, until the display shows ``Code'' (current code value) 100.
+
+Code entry: enter code \textbf{107} with the \keyUp or \keyDown keys, confirm with \keyP.
+
+With this code all holidays are set to 0. Return to operating mode.
+
+\clearpage
+\subsubsection{Setting the Time of Day}
+
+Setting the time of day is only possible after code entry.
+
+Procedure: press \keyP for approx.\ 5 seconds, until the display shows ``Code'' (current code value) 100.
+
+Code entry: enter code \textbf{108} with the \keyUp or \keyDown keys, confirm with \keyP.
+
+If a wrong code number is confirmed, the controller returns to operating mode.
+
+Upper display: ``XX.XX''; middle display: ``SEt''.
+
+Switch between minutes and hours and back with the \keyZeit (time) key.
+
+Change the day with the \keyTag (day) key.
+
+Adjust the displayed value with the \keyUp or \keyDown keys.
+
+Confirm the set value with the \keyP key.
+
+The clock starts running from the set time, with seconds = 0.
+
+\subsubsection{Entry of Switching Times}
+
+The \keyZeit (time) key is used to enter the switching times, starting with the on-time, for the current day.
+
+\begin{center}
+\begin{tabular}{l l l l}
+\keyZeit & Entry on-time: & Minutes & Upper display: minutes flashing; middle display: ``on'' \\
+\keyZeit & Entry on-time: & Hours & Upper display: hours flashing; middle display: ``on'' \\
+\keyZeit & Entry off-time: & Minutes & Upper display: minutes flashing; middle display: ``off'' \\
+\keyZeit & Entry off-time: & Hours & Upper display: hours flashing; middle display: ``off'' \\
+\end{tabular}
+\end{center}
+
+\keyTag: switches to on-time minutes for the next day.
+
+\keyP: ends the switching-time input mode.
+
+\clearpage
+\subsection{Configuration Level}
+
+To reach the configuration level, a code number must first be entered while the controller is not started.
+
+Procedure: press \keyP for approx.\ 5 seconds, until the display shows ``Code'' (current code value) 100.
+
+Code entry: enter code \textbf{155} with the \keyUp or \keyDown keys, confirm with \keyP.
+
+If a wrong code number is confirmed, the controller returns to operating mode.
+
+\begin{center}
+\begin{longtable}{|l|p{7cm}|l|l|}
+\hline
+\textbf{Display:} & \textbf{Parameter:} & \textbf{Range:} & \textbf{Factory setting:} \\
+\hline
+\endhead
+"r.do" & Setpoint limit, lower & 0...200.0\degree C & 0\degree C \\
+"r.uP" & Setpoint limit, upper & 0...300.0\degree C & 300\degree C \\
+"Ln.1" & Line offset channel 1 & $-$30.0...+30.0\degree C & 0.0\degree C \\
+"Ln.2" & Line offset channel 2 & $-$30.0...+30.0\degree C & 0.0\degree C \\
+"Ln.3" & Line offset channel 3 & $-$30.0...+30.0\degree C & 0.0\degree C \\
+"Ln.4" & Line offset channel 4 & $-$30.0...+30.0\degree C & 0.0\degree C \\
+"chA" & Reference channel for relay 2 when configured as limit value. 0: main heating 1. 1: Molsieb 1/2 depending on current process status. & 0...1 & 0 \\
+\pagebreak[4]
+"rL.2" & Configuration relay 2 (GW). 0: no function. 1: limit value absolute, normally-open, referenced to rising temperature. 2: limit value tracking downward, normally-open, referenced to rising temperature. 3: limit value tracking upward, normally-open, referenced to rising temperature. 4: limit comparator closed in good range. 5: reference channel is channel 2, 2nd main heating runs in parallel with 1st main heating. 6, 7, 8: no function. 9: limit value absolute, normally-closed, referenced to rising temperature. 10: limit value tracking downward, normally-closed, referenced to rising temperature. 11: limit value tracking upward, normally-closed, referenced to rising temperature. 12: limit comparator open in good range. & 0...12 & 3 \\
+"2.LX" & Relay 2 (limit value); X = depending on configuration (``-0-'' no function, see above) & "0...300\degree C" & 10.0\degree C \\
+"2.L-" & Limit value absolute, normally-open & & \\
+"2.L-|" & Limit value absolute, normally-closed & & \\
+"2.L\_" & Limit value tracking downward, normally-open & & \\
+"2.L\_|" & Limit value tracking downward, normally-closed & & \\
+"2.L=" & Limit value tracking upward, normally-open & & \\
+"2.L=|" & Limit value tracking upward, normally-closed & & \\
+"2.L\_\_" & Limit comparator, normally-open & & \\
+"2.L\_\_|" & Limit comparator, normally-closed & & \\
+"SP.3" & Setpoint Molsieb 1/2 & "r.do"..."r.uP" & 230.0\degree C$^{\ast}$ \\
+"ti.1" & Regeneration time Molsiebe & 1...120 min & 25 min \\
+"ti.2" & Cooling time Molsiebe & 1...60 min & 30 min \\
+"ti.3" & Fan overrun time & 1...60 min & 5 min \\
+"S.ti" & Stop-key time for ``emergency stop'' & 0...10 s & 5 s \\
+\pagebreak[4]
+"ti.F" & Low-pass filter time; the measuring cycle is generally 1 s. 1: measurement used directly. 2: 2 measurements are averaged. 20: 20 measurements are averaged. Default setting is 3, i.e.\ 3 measurements each are averaged, the oldest measurement is replaced. & 1...20 & 3 \\
+"Cor" & Correction time for the clock, in seconds per day & $-$15...+15 s & 0 s \\
+"1.Pb" & Proportional band channel 1/channel 4 & 0.1...99.9\% & 10.0\% \\
+"1.td" & Derivative time channel 1/channel 4 (setting 0 = no derivative action) & 0...499 s & 100 s \\
+"1.ti" & Integral time channel 1/channel 4 (setting 0 = no integral action) & 0...2000 s & 400 s \\
+"1.IE" & Integrator limit channel 1/channel 4 & 0...100\% & 30\% \\
+"1.CY" & Cycle time channel 1/channel 4 & 2...60 s & 30 s \\
+"2.Pb" & Proportional band channel 2/channel 3 & 0.1...99.9\% & 10.0\% \\
+"2.td" & Derivative time channel 2/channel 3 (setting 0 = no derivative action) & 0...499 s & 100 s \\
+"2.ti" & Integral time channel 2/channel 3 (setting 0 = no integral action) & 0...2000 s & 400 s \\
+"2.IE" & Integrator limit channel 2/channel 3 & 0...100\% & 30\% \\
+"2.CY" & Cycle time channel 2/channel 3 & 2...60 s & 30 s \\
+"bAU" & Baud rate. 0: interface off. 3: 300 baud. 6: 600 baud. 12: 1200 baud. 24: 2400 baud. 48: 4800 baud. 96: 9600 baud. All other settings give 300 baud. & 0...96 & 0 \\
+"Adr" & Device address & 1...32 & 1 \\
+"PAr" & Parity. 0: none. 1: odd. 2: even. & 0...2 & 0 \\
+"tYP" & Controller type. 0: regeneration controller = main heating no function. 1: standard controller = main heating active and regeneration. 2: controller without regeneration. & 0...2 & 1 \\
+"n.CL" & Without time-switch function. 0: normal time-switch function. 1: time switch off = controller switches on always after a cold start. & 0...1 & 0 \\
+\hline
+\end{longtable}
+\end{center}
+
+\noindent$^{\ast}$\textit{Note: the ``factory setting'' value for parameter ``SP.3'' in the source document is partially obscured by a handwritten annotation/strike-through in the scanned original; the printed value ``230'' has been transcribed, but the reader should verify this figure against the original device or a clean copy of the manual.}
+
+\clearpage
+\subsection{Self-Optimization}
+
+For automatic adaptation of the controller to the control loop, the DMT 96 C controller is equipped with an optimization procedure.
+
+The optimization algorithm is based on modified Ziegler-Nichols rules, whereby the characteristic data of the loop are determined after an oscillation test in the closed control loop.
+
+These characteristic data (in particular oscillation period and oscillation amplitude) form the basis for calculating the respective parameters.
+
+\textbf{Starting optimization:}
+
+With the controller started, optimization can be activated at any time by pressing the \keyTune key (5 s).
+
+Optimization is carried out on the channel set via parameter ``tu.c'' (operator level).
+
+\textbf{Optimization example, heating}
+
+\begin{center}
+\includegraphics[width=0.92\textwidth]{images/fig3_optimization.png}
+\end{center}
+
+\textit{Figure 3: Optimization example -- (diagram note: two graphs of controlled variable vs.\ time t. Left graph, ``Optimization when starting up'': the process value rises from a low starting point, overshoots, and oscillates with decreasing amplitude around the setpoint; the auxiliary setpoint (Hilfssollwert) line lies below the setpoint by the tuning difference (Optimierdiff.); ``Start Optimization'' is marked at the point where the rising curve begins to oscillate. Right graph, ``Optimization after control at setpoint'': the process value is already oscillating around the setpoint when optimization starts, with the auxiliary setpoint again offset below the setpoint by the tuning difference; ``Start Optimization'' is marked at the first arrow on the oscillating curve.)}
+
+For optimization, the algorithm uses an auxiliary setpoint which is offset from the setpoint by the amount set in the parametrization level.
+
+Auxiliary setpoint = setpoint $-$ ``tu.d''
+
+During the optimization process the controller operates with P control characteristic ($X_p = 0.1\%$) and, for visual monitoring, the lower display alternately shows setpoint / ``oPt''.
+
+The controller requires two oscillations to calculate the parameters, and then brings the controlled variable to the set setpoint.
+After the optimization process has finished, only the current setpoint is shown on the lower display. The calculated parameters are stored in the EE-PROM, protected against power failure; they can now be recalled at any time and manually changed.
+
+During optimization, the actual value of the channel being optimized is displayed.
+
+\clearpage
+No evaluation of the time functions and no switching of the relay K4 changeover contact takes place during optimization.
+
+\textbf{Aborting optimization:}
+
+Optimization can be aborted at any time by pressing the \keyStartStop key.
+
+If the key is pressed briefly, the controller goes into the overrun (fan-run-on) phase.
+If the key is held down for as long as the time set in the configuration level (parameter ``S.ti''), the controller goes into ``Emergency Stop'' mode.
+
+\section{Line Compensation, Zero-Point Correction}
+
+Using parameters ``Ln.1'' to ``Ln.4'', a line compensation or zero-point correction can be made for the respective channel. The entered offset value is added to the current actual value during the actual-value calculation.
+
+\section{List of Possible Error Messages (Display)}
+
+\begin{center}
+\begin{longtable}{|l|p{5.5cm}|p{5.5cm}|}
+\hline
+\textbf{Error display:} & \textbf{Cause:} & \textbf{Remedy / explanation:} \\
+\hline
+\endhead
+1 & Write error I\textsuperscript{2}C bus & Switch device off / on \\
+2 & Division by 0 attempted & Switch device off / on \\
+3 & Invalid low-pass filter time entered (parameter ``ti.F'') & Enter parameter ``ti.F'' in the configuration level \\
+10, 20 & Sensor fault channel 1 & Check sensor; switch device off / on \\
+11, 21 & Sensor fault channel 2 & Check sensor; switch device off / on \\
+12, 22 & Sensor fault channel 3 & Check sensor; switch device off / on \\
+13, 23 & Sensor fault channel 4 & Check sensor; switch device off / on \\
+17 & Cold junction defective & Return device for calibration \\
+30 & Read error E\textsuperscript{2}PROM & Switch device off / on \\
+31 & Device not calibrated & Return device for calibration \\
+32 & Calibration faulty & Return device for calibration \\
+\hline
+\end{longtable}
+\end{center}
+
+\section{Software Revision History from Version 01.0}
+
+\begin{description}[leftmargin=3.2cm,style=nextline]
+\item[Version 01.0 -- 17.03.94] Basic version, two-point controller with programmable real-time clock.
+\item[Version 01.1 -- 05.09.94] \textbf{Bug fix:} in stand-by operation the relays no longer briefly pull in when the switching time is reached. \textbf{Functional change:} relays 2, 3, 4 were reassigned in their function; now 2 separate heating relays and only one changeover contact are available.
+\end{description}
+\clearpage
+\begin{description}[leftmargin=3.2cm,style=nextline]
+\item[Version 01.2 -- 28.09.94] \textbf{Functional change:} fault-signal inputs now only respond after a delay of 5 s (due to the power-up phase of the overall system).
+\item[Version 01.3 -- 21.12.94] \textbf{Functional change:} fault-signal inputs 2 and (3) no longer trigger an abort of the regeneration cycle. \textbf{New function:} the controller can now be configured, via parameter ``H\_1'', as a \textit{pure} regeneration controller; the time-control functions are retained.
+\item[Version 01.4 -- 28.2.95] \textbf{New function:} the controller can now be configured, via parameter ``n.CL'', as a controller without time switch.
+\item[Version 11.0 -- 26.06.95] \textbf{New function:} additional sensor input channel 4 implemented. Function of second main heating configurable on relay 7.
+\item[Version 11.0 -- 11.09.95] \textbf{Operating instructions:} installation notes supplemented, terminal connection plan number corrected, terminal connection plan added.
+\item[Version 12.0 -- 26.09.95] \textbf{Functional change:} relays and inputs reassigned accordingly to implement the function as a pure heating controller without add-on card B.
+\item[Version 12.1 -- 01.10.96] \textbf{Functional change:} display mode with configuration with second main heating (parameter ``rL.2'' = 5) changed (page 14).
+\item[Version 21.0 -- 12.11.98] \textbf{Functional change:} power reserve increased for the new hardware. Prerequisite: hardware installation of a supercap.
+\item[Version 21.1 -- 19.03.99] \textbf{Functional change:} interface routines for new protocol implemented, and RAM parameters made accessible via the interface.
+\end{description}
+
+\subsection{Querying the Software Version}
+
+If the \keyStartStop key is held down while the controller is switched on, the current program number appears on the lower display.
+
+\clearpage
+\section{Process Flow}
+
+\begin{center}
+\includegraphics[width=0.44\textwidth]{images/fig4_process_flow.png}
+\end{center}
+
+\textit{Figure 4: Process flow -- (diagram note: a timeline diagram showing the overall process flow. Top band, ``Drying phase'': relay 1 active (main heating), relay 3 active (blower), followed by ``Overrun'': relay 1 inactive, relay 3 active, and ``End'': relay 1 inactive, relay 3 inactive. Bottom band shows the regeneration sub-cycle for the molecular sieves, split into phases RM1 (regeneration Molsieb 1) -- AM1 (cooling Molsieb 1) -- RM2 (regeneration Molsieb 2) -- AM2 (cooling Molsieb 2) -- RM1 (next cycle) -- ``Overrun / End'', each phase listing the corresponding relay states as follows:)}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{2.4cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.3cm}|}
+\hline
+& \textbf{RM1 (regen.\ Molsieb 1)} & \textbf{AM1 (cooling Molsieb 1)} & \textbf{RM2 (regen.\ Molsieb 2)} & \textbf{AM2 (cooling Molsieb 2)} & \textbf{Abort of regeneration of Molsieb 1} \\
+\hline
+Relay 6 (Molsieb 1) & active & inactive & inactive & inactive & inactive \\
+Relay 7 (Molsieb 2) & inactive & inactive & active & inactive & inactive \\
+Relay 5 (changeover) & inactive & inactive & active & active & inactive \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Function ``Regeneration Controller''}
+
+If the controller is configured as a regeneration controller (parameter ``tYP'' = 0), relay 1 does not work as a control contact, but is active throughout the entire drying phase. Relay 4 likewise has a different function: it operates as the 2nd changeover contact, inverse to relay 5.
+
+\subsection{Function ``2nd Main Heating''}
+
+If the controller is configured with a 2nd main heating (parameter ``rL.2'' = 5), relay 2 operates analogously to relay 1 as main heating. For this heating contact, the actual value of channel 2 applies, the setpoint is ``SP.2'', and the PID parameter set is the same as for main heating 1 (relay 1).
+
+\section{CE Conformity}
+
+The DMP/DMT 96 C series essentially complies with the protection requirements laid down in the Council Directives on the approximation of the laws of the Member States relating to electromagnetic compatibility (89/336/EEC).
+
+The following standards were used for the assessment:
+
+\begin{center}
+\begin{tabular}{lll}
+EN 50 081-2 & Industry & Emission \\
+EN 50 082-1 & Commercial & Immunity \\
+EN 50 082-2 & Industry & Immunity \\
+IEC 801-2 & & \\
+IEC 801-3 & & \\
+IEC 801-4 & & \\
+\end{tabular}
+\end{center}
+
+\textbf{Applicable EU directives}
+
+EU Electromagnetic Compatibility (89/336/EEC)\\
+EU Low Voltage (73/23/EEC)
+
+\clearpage
+\section{The RS-485 Serial Interface}
+
+\subsection{Technical Data}
+
+\begin{tabular}{ll}
+Connecting cable: & according to RS-485 \\
+Baud rate: & 300, 600, 1200, 2400, 4800, 9600 baud \\
+Response time: & $\leq$500 ms, typ.: $\leq$200 ms \\
+\end{tabular}
+
+\subsection{Description of the Data Format Used}
+
+The connection is always established by the host computer. Three types of messages are distinguished:
+
+\begin{itemize}[nosep]
+\item Data request (computer asks -- controller answers)
+\item Data transmission (computer sends data -- controller acknowledges)
+\item Remote operation (computer sends remote command -- controller acts)
+\end{itemize}
+
+Available commands: see the parameter list (Section 12.5).
+
+\subsubsection{Hexadecimal Transmission of Values (VAL and LVAL)}
+
+Basically, all values are transmitted as a 4(8)-digit ASCII hexadecimal number. A setpoint of 74\degree C is transmitted as follows: 740 dec = 2E4 hex, 2E4 hex = 30 32 45 34 ASCII hex.
+When transmitting values and codes, only the characters ASCII 30-39 and ASCII 41-46 occur. Between values, other characters (e.g.\ ``;'', ``='', control characters) from Table~1 (Abbreviations and Control Characters Used) may also occur in a transmission.
+
+\subsubsection{Floating-Point Transmission of Values (FVAL)}
+
+Transmission as a floating-point number is provided, for example, for the current feedback values; the parameters are transmitted with at least one decimal place.
+
+\subsection{Abbreviations Used}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{|l|p{4.3cm}|c|p{5.8cm}|}
+\hline
+\textbf{Abbreviation} & \textbf{Explanation} & \textbf{No.\ of bytes} & \textbf{ASCII values in hex} \\
+\hline
+\endhead
+EOT & end of transmission & 1 & 04h \\
+ADR & device address & 2 & 30h - 39h \\
+VERS & version indication & 8 & "96T21161" = 39h 36h 54h 32h 31h 31h 36h 31h \\
+CODE & parameter code & 3 & 30h - 39h \\
+ENQ & enquiry & 1 & 05h \\
+Changed & reserved & 2 & 30h - 39h, 41h - 46h \\
+STX & start of text & 1 & 02h \\
+; & separator & 1 & 3Bh \\
+= & separator & 1 & 3Dh \\
+CHK & checksum & 4 & 30h - 39h, 41h - 46h \\
+ACK & acknowledgement & 1 & 06h \\
+NAK & non-acknowledgement & 1 & 15h \\
+CAN & parameter invalid & 1 & 18h \\
+CRLF & carriage return, line feed & 2 & 0Dh0Ah \\
+ETX & end of text & 1 & 03h \\
+RW\_ & Read/Write parameter & & \\
+RO\_ & Read only parameter & & \\
+WO\_ & Write only parameter & & \\
+VAL & 4(2) byte parameter & 4(2) & 30h - 39h, 41h - 46h \\
+\pagebreak[4]
+LVAL & 8 byte parameter & 8 & 30h - 39h, 41h - 46h \\
+FVAL & floating-point parameter & ? & 30h - 39h, 2Dh, 2Eh \\
+\hline
+\caption{Abbreviations and Control Characters Used}
+\end{longtable}
+\end{center}
+
+\subsection{Description of Data Transmission}
+
+\subsubsection{Reading a Parameter}
+
+\textbf{Computer request:}
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+EOT & ADR & VERS & CODE & ENQ & CRLF \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Controller response:}
+
+\begin{itemize}
+\item For a correct request:
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|l|l|l|l|}
+\hline
+EOT & ADR & VERS & Changed & CODE & STX & = & VAL & ; \\
+\hline
+\end{tabular}
+\hspace{0.3em}
+\begin{tabular}{|l|l|}
+\hline
+ETX & \\
+\hline
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+CHK & CRLF \\
+\hline
+\end{tabular}
+\end{center}
+\item If the parameter is not active due to the current configuration:
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+EOT & ADR & VERS & CAN \\
+\hline
+\end{tabular} \quad
+\begin{tabular}{|l|}
+\hline
+CRLF \\
+\hline
+\end{tabular}
+\end{center}
+\item If the parameter is unknown, or the version number does not match the controller version:
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+EOT & ADR & VERS & NAK \\
+\hline
+\end{tabular} \quad
+\begin{tabular}{|l|}
+\hline
+CRLF \\
+\hline
+\end{tabular}
+\end{center}
+\end{itemize}
+
+\subsubsection{Writing a Parameter}
+
+\textbf{Computer sends parameter:}
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|l|l|l|l|l|}
+\hline
+EOT & ADR & VERS & CODE & STX & = & VAL & ; & ETX & CHK \\
+\hline
+\end{tabular}\quad
+\begin{tabular}{|l|}
+\hline
+CRLF \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Controller response:}
+
+\begin{itemize}
+\item If the data was accepted:
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+EOT & ADR & VERS & ACK \\
+\hline
+\end{tabular}\quad
+\begin{tabular}{|l|}
+\hline
+CRLF \\
+\hline
+\end{tabular}
+\end{center}
+\item If the data was not accepted because either the parameter code or the version indication is not valid:
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+EOT & ADR & VERS & NAK \\
+\hline
+\end{tabular}\quad
+\begin{tabular}{|l|}
+\hline
+CRLF \\
+\hline
+\end{tabular}
+\end{center}
+\item If the parameter is not valid due to the current configuration:
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+EOT & ADR & VERS & CAN \\
+\hline
+\end{tabular}\quad
+\begin{tabular}{|l|}
+\hline
+CRLF \\
+\hline
+\end{tabular}
+\end{center}
+\end{itemize}
+
+\clearpage
+\subsection{Parameter List}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{|l|p{6cm}|l|l|l|l|}
+\hline
+\textbf{Code} & \textbf{Parameter} & \textbf{Symbol} & \textbf{Max} & \textbf{Min} & \textbf{Type} \\
+\hline
+\endhead
+0x300 & Setpoint channel 1 & "S.Pt" & r.uP & r.do & TYP\_RW\_WORD \\
+0x301 & Setpoint channel 2 & "SP.2" & r.uP & r.do & TYP\_RW\_WORD \\
+0x302 & Optimization channel 1...4 & "tu.c" & 3 & 0 & TYP\_RW\_WORD \\
+0x303 & Tuning difference, offset from setpoint & "tu.d" & 30.0 & 0 & TYP\_RW\_WORD \\
+0x304 & Disable optimization & "not" & 1 & 0 & TYP\_RW\_WORD \\
+0x310 & Setpoint limit, lower & "r.do" & 200.0 & 0 & TYP\_RW\_WORD \\
+0x311 & Setpoint limit, upper & "r.uP" & 300.0 & 0 & TYP\_RW\_WORD \\
+0x312 & Line offset channel 1 & "Ln.1" & 30.0 & $-$30.0 & TYP\_RW\_WORD \\
+0x313 & Line offset channel 2 & "Ln.2" & 30.0 & $-$30.0 & TYP\_RW\_WORD \\
+0x314 & Line offset channel 3 & "Ln.3" & 30.0 & $-$30.0 & TYP\_RW\_WORD \\
+0x315 & Line offset channel 4 & "Ln.4" & 30.0 & $-$30.0 & TYP\_RW\_WORD \\
+0x316 & Reference channel for relay 2 when configured as limit value & "chA" & 1 & 0 & TYP\_RW\_WORD \\
+0x317 & Configuration relay 2 (GW) & "rL.2" & 12 & 0 & TYP\_RW\_WORD \\
+0x318 & Setpoint relay K2 (GW) & "2.LX" & 300.0 & 0 & TYP\_RW\_WORD \\
+0x319 & Setpoint K3 / K4 & "SP.3" & r.uP & r.do & TYP\_RW\_WORD \\
+0x31A & Regeneration time Molsiebe & "ti.1" & 120 & 1 & TYP\_RW\_WORD \\
+0x31B & Cooling time Molsiebe & "ti.2" & 60 & 1 & TYP\_RW\_WORD \\
+0x31C & Fan overrun time & "ti.3" & 60 & 1 & TYP\_RW\_WORD \\
+0x31D & Stop-key time for ``Emergency stop'' & "S.ti" & 10 & 0 & TYP\_RW\_WORD \\
+0x31E & Low-pass filter time & "ti.F" & 20 & 1 & TYP\_RW\_WORD \\
+0x31F & Correction time for the clock, in seconds per day & "Cor" & 15 & $-$15 & TYP\_RW\_WORD \\
+0x320 & Proportional band channel 1 / channel 4 & "1.Pb" & 99.9 & 0.1 & TYP\_RW\_WORD \\
+0x321 & Derivative time channel 1 / channel 4 & "1.td" & 499 & 0 & TYP\_RW\_WORD \\
+0x322 & Integral time channel 1 / channel 4 & "1.ti" & 2000 & 0 & TYP\_RW\_WORD \\
+0x323 & Integrator limit channel 1 / channel 4 & "1.IE" & 100 & 0 & TYP\_RW\_WORD \\
+0x324 & Cycle time channel 1 / channel 4 & "1.CY" & 60 & 2 & TYP\_RW\_WORD \\
+0x330 & Proportional band channel 2 / channel 3 & "2.Pb" & 99.9 & 0.1 & TYP\_RW\_WORD \\
+0x331 & Derivative time channel 2 / channel 3 & "2.td" & 499 & 0 & TYP\_RW\_WORD \\
+0x332 & Integral time channel 2 / channel 3 & "2.ti" & 2000 & 0 & TYP\_RW\_WORD \\
+0x333 & Integrator limit channel 2 / channel 3 & "2.IE" & 100 & 0 & TYP\_RW\_WORD \\
+0x334 & Cycle time channel 2 / channel 3 & "2.CY" & 60 & 2 & TYP\_RW\_WORD \\
+0x340 & Controller type & "tYP" & 2 & 0 & TYP\_RW\_WORD \\
+0x341 & Time-switch function & "n.CL" & 1 & 0 & TYP\_RW\_WORD \\
+0x350 & On-time min., Monday & & 59 & 0 & TYP\_RW\_WORD \\
+0x351 & On-time min., Tuesday & & 59 & 0 & TYP\_RW\_WORD \\
+0x352 & On-time min., Wednesday & & 59 & 0 & TYP\_RW\_WORD \\
+0x353 & On-time min., Thursday & & 59 & 0 & TYP\_RW\_WORD \\
+0x354 & On-time min., Friday & & 59 & 0 & TYP\_RW\_WORD \\
+0x355 & On-time min., Saturday & & 59 & 0 & TYP\_RW\_WORD \\
+0x356 & On-time min., Sunday & & 59 & 0 & TYP\_RW\_WORD \\
+0x360 & On-time hrs., Monday & & 23 & 0 & TYP\_RW\_WORD \\
+0x361 & On-time hrs., Tuesday & & 23 & 0 & TYP\_RW\_WORD \\
+0x362 & On-time hrs., Wednesday & & 23 & 0 & TYP\_RW\_WORD \\
+0x363 & On-time hrs., Thursday & & 23 & 0 & TYP\_RW\_WORD \\
+0x364 & On-time hrs., Friday & & 23 & 0 & TYP\_RW\_WORD \\
+0x365 & On-time hrs., Saturday & & 23 & 0 & TYP\_RW\_WORD \\
+\pagebreak[4]
+0x366 & On-time hrs., Sunday & & 23 & 0 & TYP\_RW\_WORD \\
+0x370 & Off-time min., Monday & & 59 & 0 & TYP\_RW\_WORD \\
+0x371 & Off-time min., Tuesday & & 59 & 0 & TYP\_RW\_WORD \\
+0x372 & Off-time min., Wednesday & & 59 & 0 & TYP\_RW\_WORD \\
+0x373 & Off-time min., Thursday & & 59 & 0 & TYP\_RW\_WORD \\
+0x374 & Off-time min., Friday & & 59 & 0 & TYP\_RW\_WORD \\
+0x375 & Off-time min., Saturday & & 59 & 0 & TYP\_RW\_WORD \\
+0x376 & Off-time min., Sunday & & 59 & 0 & TYP\_RW\_WORD \\
+0x380 & Off-time hrs., Monday & & 23 & 0 & TYP\_RW\_WORD \\
+0x381 & Off-time hrs., Tuesday & & 23 & 0 & TYP\_RW\_WORD \\
+0x382 & Off-time hrs., Wednesday & & 23 & 0 & TYP\_RW\_WORD \\
+0x383 & Off-time hrs., Thursday & & 23 & 0 & TYP\_RW\_WORD \\
+0x384 & Off-time hrs., Friday & & 23 & 0 & TYP\_RW\_WORD \\
+0x385 & Off-time hrs., Saturday & & 23 & 0 & TYP\_RW\_WORD \\
+0x386 & Off-time hrs., Sunday & & 23 & 0 & TYP\_RW\_WORD \\
+0x110 & Actual value channel 1 & & 0 & 0 & TYP\_RO\_WORD \\
+0x111 & Actual value channel 2 & & 0 & 0 & TYP\_RO\_WORD \\
+0x112 & Actual value channel 3 & & 0 & 0 & TYP\_RO\_WORD \\
+0x113 & Actual value channel 4 & & 0 & 0 & TYP\_RO\_WORD \\
+\hline
+\caption{Parameter List}
+\end{longtable}
+\end{center}
+\normalsize
+
+\subsection{Status and Remote Words}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{|l|p{8cm}|c|c|l|}
+\hline
+\textbf{Code} & \textbf{Description} & \textbf{Max} & \textbf{Min} & \textbf{Type} \\
+\hline
+\endhead
+0x140 & Relay K1 status: 0 heaters off/cycle pending, 1 heating phase 1, 2 overrun phase 1, 3 cooling phase 1, 4 heating phase 2, 5 cooling phase 2 & 5 & 0 & TYP\_RO\_UBYTE \\
+0x141 & Relay K2 status: 0 heaters off/cycle pending, 1 heating phase 1, 2 overrun phase 1, 3 cooling phase 1, 4 heating phase 2, 5 cooling phase 2 & 5 & 0 & TYP\_RO\_UBYTE \\
+0x142 & Molsieb & 1 & 0 & TYP\_RO\_UBYTE \\
+\pagebreak[4]
+0x143 & Fault status: 0 no fault, 1 error writing to I\textsuperscript{2}C bus, 2 division by 0 attempted, 3 invalid averaging factor, 5 heating 1 defective, 6 heating 2 defective, 7 heating 3 defective, 8 blower overcurrent, 10 sensor break channel 1, 11 sensor break channel 2, 12 sensor break channel 3, 13 sensor break channel 4, 20 overrange channel 1, 21 overrange channel 2, 22 overrange channel 3, 23 overrange channel 4, 30 error reading E\textsuperscript{2}PROM, 31 device not yet calibrated, 32 calibration faulty, 40 mains off for a long time & 40 & 0 & TYP\_RO\_UBYTE \\
+0x170 & Start/Stop controller & 1 & 0 & TYP\_RW\_UBYTE \\
+0x171 & Optimization on/off & 1 & 0 & TYP\_RW\_UBYTE \\
+0x390 & Holiday Monday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x391 & Holiday Tuesday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x392 & Holiday Wednesday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x393 & Holiday Thursday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x394 & Holiday Friday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x395 & Holiday Saturday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x396 & Holiday Sunday & 1 & 0 & TYP\_RW\_UBYTE \\
+0x3A0 & Clock seconds & 59 & 0 & TYP\_RW\_UBYTE \\
+0x3A1 & Clock minutes & 59 & 0 & TYP\_RW\_UBYTE \\
+0x3A2 & Clock hours & 23 & 0 & TYP\_RW\_UBYTE \\
+0x3A3 & Clock weekday & 6 & 0 & TYP\_RW\_UBYTE \\
+\hline
+\caption{Remote Control Words}
+\end{longtable}
+\end{center}
+\normalsize
+
+\subsection{Calculation of the Checksum}
+
+The checksum (4 bytes) is calculated by adding up all characters between EOT (exclusive) and ETX (inclusive).
+
+\clearpage
+\section*{Appendix: Terminal Connection Plan Drawing}
+
+\textit{This appendix page reproduces the original manufacturer's technical drawing of the terminal connection plan (the same terminal assignments as described in Figure 2, Section 1.4.2). The drawing itself is language-independent (terminal numbers and standard abbreviations only); it is reproduced here as scanned, with the drawing's title block reading: Item ``a'', Rev.\ ``B Cl.1--5'', dated 22.11.95 (supersedes revision dated 26.09.95); Title: ``Connection Plan DMT 96''; Drawing No.\ 2328; Connection plan number ASP 675253; DOLD.}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{images/anschlussplan_dmt96_appendix.png}
+\end{center}
+
+\vfill
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[0.3em]
+\small End of the English translation of ``Betriebsanleitung DMT 96 C'', Version 211, Stand 19.03.99.
+\end{center}
+
+\end{document}
